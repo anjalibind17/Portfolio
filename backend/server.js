@@ -13,25 +13,25 @@ const messagesFile = path.join(dataDir, 'messages.json')
 
 const profile = {
   name: 'Anjali Bind',
-  roles: ['Frontend Developer', 'Full Stack Developer', 'Backend Developer', 'Cybersecurity Enthusiast', 'DSA Enthusiast'],
-  tagline: 'I create fast, responsive, and polished web experiences with React, Node.js, and thoughtful UI design.',
+  roles: ['Machine Learning Enthusiast', 'Data Analyst', 'Python Developer', 'Cybersecurity Enthusiast', 'DSA Enthusiast'],
+  tagline: 'I build practical machine learning projects—from data analysis and model evaluation to usable web applications.',
 }
 
 const skills = [
   {
-    title: 'Frontend Development',
-    description: 'Building responsive, accessible, and polished user interfaces for real projects.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Next.js', 'Tailwind CSS', 'Responsive UI'],
+    title: 'Machine Learning',
+    description: 'Building practical ML workflows from clean data and feature engineering to model evaluation.',
+    tags: ['Python', 'NumPy', 'pandas', 'scikit-learn', 'Feature Engineering', 'Model Evaluation'],
   },
   {
-    title: 'Backend Development',
-    description: 'Creating secure server-side logic, APIs, authentication flows, and scalable project backends.',
-    tags: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'Clerk', 'Inngest', 'Gemini API'],
+    title: 'Data Analysis & AI',
+    description: 'Exploring data, communicating insights, and applying AI tools to solve real-world problems.',
+    tags: ['SQL', 'Matplotlib', 'Seaborn', 'EDA', 'XGBoost', 'Generative AI'],
   },
   {
-    title: 'Database Management',
-    description: 'Handling application data, schema design, persistence, and efficient data access.',
-    tags: ['MongoDB', 'Mongoose', 'Collections', 'CRUD', 'Data Modeling', 'Validation'],
+    title: 'Development & Deployment',
+    description: 'Using a focused full-stack toolkit to package ML projects into accessible applications.',
+    tags: ['React.js', 'Node.js', 'REST APIs', 'Streamlit', 'FastAPI', 'Git & GitHub'],
   },
 ]
 
@@ -112,16 +112,16 @@ const experience = [
 const platformProfiles = [
   {
     name: 'LeetCode',
-    handle: 'anjalibind15',
-    profile: 'https://leetcode.com/u/anjalibind15/',
+    handle: 'bind_anjali17',
+    profile: 'https://leetcode.com/u/bind_anjali17/',
     solved: 188,
     rating: 1640,
     rank: 823993,
   },
   {
     name: 'CodeChef',
-    handle: 'anjali_bind17',
-    profile: 'https://www.codechef.com/users/anjali_bind17',
+    handle: 'bindanjali98',
+    profile: 'https://www.codechef.com/users/bindanjali98',
     solved: 246,
     rating: 1224,
     highestRating: 1503,

@@ -1,4 +1,4 @@
-import { FaLightbulb, FaPaintBrush, FaCode, FaReact, FaServer, FaDatabase, FaRobot, FaSearch, FaShieldAlt, FaShoppingBag, FaNodeJs } from 'react-icons/fa'
+import { FaLightbulb, FaPaintBrush, FaCode, FaReact, FaServer, FaDatabase, FaRobot, FaSearch, FaShieldAlt, FaShoppingBag, FaNodeJs, FaBrain, FaChartLine } from 'react-icons/fa'
 import { SiCodechef, SiCodeforces, SiLeetcode } from 'react-icons/si'
 
 import profileImg from './profile.png'
@@ -30,22 +30,22 @@ export const aboutInfo = [
 
 export const skills = [
   {
-    title: 'Frontend Development',
-    icon: FaReact,
-    description: 'Building responsive, accessible, and polished user interfaces for real projects.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Next.js', 'Tailwind CSS', 'Responsive UI'],
+    title: 'Machine Learning',
+    icon: FaBrain,
+    description: 'Building practical ML workflows from clean data and feature engineering to model evaluation.',
+    tags: ['Python', 'NumPy', 'pandas', 'scikit-learn', 'Feature Engineering', 'Model Evaluation'],
   },
   {
-    title: 'Backend Development',
+    title: 'Data Analysis & AI',
+    icon: FaChartLine,
+    description: 'Exploring data, communicating insights, and applying AI tools to solve real-world problems.',
+    tags: ['SQL', 'Matplotlib', 'Seaborn', 'EDA', 'XGBoost', 'Generative AI'],
+  },
+  {
+    title: 'Development & Deployment',
     icon: FaServer,
-    description: 'Creating secure server-side logic, APIs, authentication flows, and scalable project backends.',
-    tags: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'Clerk', 'Inngest', 'Gemini API'],
-  },
-  {
-    title: 'Database Management',
-    icon: FaDatabase,
-    description: 'Handling application data, schema design, persistence, and efficient data access.',
-    tags: ['MongoDB', 'Mongoose', 'Collections', 'CRUD', 'Data Modeling', 'Validation'],
+    description: 'Using a focused full-stack toolkit to package ML projects into accessible applications.',
+    tags: ['React.js', 'Node.js', 'REST APIs', 'Streamlit', 'FastAPI', 'Git & GitHub'],
   },
 ]
 
@@ -135,8 +135,8 @@ export const codingPlatforms = [
   {
     name: 'LeetCode',
     icon: SiLeetcode,
-    profile: 'https://leetcode.com/u/anjalibind15/',
-    handle: 'anjalibind15',
+    profile: 'https://leetcode.com/u/bind_anjali17/',
+    handle: 'bind_anjali17',
     solved: 188,
     rating: 1640,
     rank: 823993,
@@ -147,8 +147,8 @@ export const codingPlatforms = [
   {
     name: 'CodeChef',
     icon: SiCodechef,
-    profile: 'https://www.codechef.com/users/anjali_bind17',
-    handle: 'anjali_bind17',
+    profile: 'https://www.codechef.com/users/bindanjali98',
+    handle: 'bindanjali98',
     solved: 246,
     rating: 1224,
     highestRating: 1503,

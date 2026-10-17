@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { FaEnvelope, FaGithub, FaLinkedin, FaLocationDot, FaPhone, FaTwitter, FaDribbble } from 'react-icons/fa6'
+import { FaEnvelope, FaGithub, FaLinkedin, FaLocationDot, FaPhone } from 'react-icons/fa6'
+import { SiCodechef, SiLeetcode } from 'react-icons/si'
 import { motion as Motion } from 'framer-motion'
 import { api } from '../lib/api'
 import { SectionHeading } from './SectionHeading'
@@ -8,6 +9,8 @@ const contactLinks = {
   phone: '+917905041308',
   github: 'https://github.com/anjalibind17',
   linkedin: 'https://www.linkedin.com/in/anjali-bind-2492a8287/',
+  leetcode: 'https://leetcode.com/u/bind_anjali17/',
+  codechef: 'https://www.codechef.com/users/bindanjali98',
 }
 
 const initialForm = {
@@ -135,8 +138,8 @@ export const Contact = () => {
               {[
                 { icon: FaGithub, href: contactLinks.github, label: 'GitHub' },
                 { icon: FaLinkedin, href: contactLinks.linkedin, label: 'LinkedIn' },
-                { icon: FaTwitter, href: '#', label: 'Twitter' },
-                { icon: FaDribbble, href: '#', label: 'Dribbble' },
+                { icon: SiLeetcode, href: contactLinks.leetcode, label: 'LeetCode' },
+                { icon: SiCodechef, href: contactLinks.codechef, label: 'CodeChef' },
               ].map(({ icon, href, label }) => (
                 <a key={label} href={href} target={href === '#' ? undefined : '_blank'} rel={href === '#' ? undefined : 'noreferrer'} aria-label={label} className="grid h-10 w-10 place-items-center rounded-full bg-dark-300 text-base text-white transition hover:bg-purple">
                   {React.createElement(icon)}

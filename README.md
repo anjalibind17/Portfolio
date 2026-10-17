@@ -1,16 +1,34 @@
-# React + Vite
+# My Portfolio (Streamlit)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A one-page portfolio: intro, projects with results, skills, education and contact.
 
-Currently, two official plugins are available:
+## Run on your computer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## React Compiler
+The page opens at http://localhost:8501.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How to make it yours
 
-## Expanding the ESLint configuration
+1. Open `content.py` and replace every line marked `REPLACE`.
+2. Put your resume at `assets/resume.pdf` (create the `assets` folder). The download button appears automatically.
+3. Add your live demo and GitHub link to each project. Empty links are hidden.
+4. Run the app again and read the whole page once, out loud.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deploy for free (Streamlit Community Cloud)
+
+1. Create a GitHub repo and push this folder.
+2. Go to https://share.streamlit.io and sign in with GitHub.
+3. Click "New app", choose your repo, set the main file to `app.py`, and deploy.
+4. Copy the public link into your resume, LinkedIn and GitHub profile.
+
+## What makes a portfolio strong
+
+- Two or three projects are better than ten. Put the best one first.
+- Every project shows a problem, a measured result and a baseline to compare against.
+- Every project has a live demo link and a clean GitHub repo with a good README.
+- Use only real numbers. You must be able to explain every metric in an interview.
+- Mention only skills you can explain.

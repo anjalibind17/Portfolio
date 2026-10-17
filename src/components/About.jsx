@@ -1,23 +1,23 @@
 import React from 'react'
 import { motion as Motion } from 'framer-motion'
-import { FaCode, FaLaptopCode, FaShieldAlt } from 'react-icons/fa'
+import { FaBrain, FaChartLine, FaCode } from 'react-icons/fa'
 import { assets } from '../assets/assets'
 
 const cards = [
   {
-    icon: FaLaptopCode,
-    title: 'Full-Stack',
-    text: 'React interfaces with Node.js, Express, MongoDB, auth, and clean API workflows.',
+    icon: FaBrain,
+    title: 'Machine Learning',
+    text: 'Python-based workflows for data preparation, feature engineering, model evaluation, and practical prediction systems.',
   },
   {
-    icon: FaShieldAlt,
-    title: 'Cybersecurity',
-    text: 'Security-focused projects around network intrusion, alerts, risk signals, and detection.',
+    icon: FaChartLine,
+    title: 'Data Analysis',
+    text: 'EDA, SQL, visualisation, and insight-driven problem solving using real-world datasets.',
   },
   {
     icon: FaCode,
-    title: 'AI Projects',
-    text: 'Gemini API integrations, prompt workflows, structured responses, and smart user flows.',
+    title: 'ML Deployment',
+    text: 'Focused web and API tools—React, FastAPI, Streamlit, and Git—to make ML projects usable.',
   },
 ]
 
@@ -49,18 +49,18 @@ export const About = () => {
 
           <div className="mt-4 max-w-3xl space-y-3 text-base leading-7 text-slate-200">
             <p>
-              I am Anjali Bind, a B.Tech CSE student with a strong interest in full-stack development, cybersecurity, and AI-powered products. I build responsive web apps using React, Node.js, Express, MongoDB, Tailwind CSS, and modern authentication tools.
+              I am Anjali Bind, a B.Tech CSE student focused on machine learning, data analysis, and AI-powered products. I enjoy turning raw data into useful insights and practical prediction systems with Python.
             </p>
             <p>
-              My recent work includes Axis AI, DesiDeal, and AI Network Intrusion Detection. These projects helped me work with Gemini API, Clerk authentication, REST APIs, seller dashboards, event-driven flows, and security-oriented data handling.
+              My recent work includes AI Network Intrusion Detection and AI-powered web products. I have worked with Python, data preprocessing, model-ready features, Gemini API workflows, and focused deployment tools such as Streamlit, FastAPI, and React.
             </p>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {[
               ['05+', 'Projects'],
-              ['MERN', 'Stack'],
-              ['AI', 'Integrated'],
+              ['ML', 'Focused'],
+              ['Data', 'Driven'],
             ].map(([value, label]) => (
               <div key={label} className="rounded-xl bg-dark-300 p-3.5">
                 <p className="text-xl font-black text-purple">{value}</p>

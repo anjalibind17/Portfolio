@@ -22,12 +22,25 @@ const getExtraLabel = (platformName) => {
   return 'Rank'
 }
 
-const REFRESH_INTERVAL_MS = 30 * 60 * 1000
+// Platform APIs are polled periodically so rating / solved counts stay current
+// without requiring a redeploy. Ten minutes avoids aggressive third-party API traffic.
+const REFRESH_INTERVAL_MS = 10 * 60 * 1000
+
+const formatUpdatedAt = (value) => {
+  if (!value) return ''
+
+  return new Intl.DateTimeFormat('en-IN', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(new Date(value))
+}
 
 export const CodingPlatforms = () => {
   const [liveStats, setLiveStats] = useState({})
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [updatedAt, setUpdatedAt] = useState(null)
 
   const loadPlatformStats = useCallback(async ({ showLoading = false } = {}) => {
     if (showLoading) setIsRefreshing(true)
@@ -38,6 +51,7 @@ export const CodingPlatforms = () => {
         (response.platforms || []).map((platform) => [platform.name, platform]),
       )
       setLiveStats(statsByName)
+      setUpdatedAt(response.updatedAt || new Date().toISOString())
     } catch {
       setLiveStats({})
     } finally {
@@ -62,6 +76,11 @@ export const CodingPlatforms = () => {
           title="Coding Platforms"
           description="A focused place to maintain my competitive programming and DSA records"
         />
+
+        <div className="-mt-4 mb-4 flex items-center gap-2 text-xs font-semibold text-slate-400">
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          {updatedAt ? `Live stats last synced at ${formatUpdatedAt(updatedAt)} · Updates automatically every 10 minutes` : 'Fetching live platform stats…'}
+        </div>
 
         <div className="grid gap-3 md:grid-cols-3">
           {codingPlatforms.map((platform, index) => {

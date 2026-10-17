@@ -1,16 +1,16 @@
 const platformProfiles = [
   {
     name: 'LeetCode',
-    handle: 'anjalibind15',
-    profile: 'https://leetcode.com/u/anjalibind15/',
+    handle: 'bind_anjali17',
+    profile: 'https://leetcode.com/u/bind_anjali17/',
     solved: 188,
     rating: 1640,
     rank: 823993,
   },
   {
     name: 'CodeChef',
-    handle: 'anjali_bind17',
-    profile: 'https://www.codechef.com/users/anjali_bind17',
+    handle: 'bindanjali98',
+    profile: 'https://www.codechef.com/users/bindanjali98',
     solved: 246,
     rating: 1224,
     highestRating: 1503,

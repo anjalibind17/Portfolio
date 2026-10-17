@@ -5,9 +5,9 @@ import { api } from '../lib/api'
 
 export const Hero = () => {
   const fallbackRoles = useMemo(() => [
-    'Frontend Developer',
-    'Full Stack Developer',
-    'Backend Developer',
+    'Machine Learning Enthusiast',
+    'Data Analyst',
+    'Python Developer',
     'Cybersecurity Enthusiast',
     'DSA Enthusiast',
   ], [])
@@ -23,7 +23,7 @@ export const Hero = () => {
     api.getProfile().then(setProfile).catch(() => {
       setProfile({
         name: 'Anjali Bind',
-        tagline: 'I create stunning web experiences with modern technologies and innovative design.',
+        tagline: 'I build practical machine learning projects—from data analysis and model evaluation to usable web applications.',
         roles: fallbackRoles,
       })
     })
@@ -72,7 +72,7 @@ export const Hero = () => {
           </h2>
 
           <p className="text-xl md:text-2xl text-slate-200 mb-10 leading-relaxed max-w-2xl">
-            {profile?.tagline || 'I create stunning web experiences with modern technologies and innovative design.'}
+            {profile?.tagline || 'I build practical machine learning projects—from data analysis and model evaluation to usable web applications.'}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-5">

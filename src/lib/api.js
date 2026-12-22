@@ -13,7 +13,7 @@ async function request(path, options = {}) {
     error: 'Server response was not valid JSON. Please make sure the backend is running.',
   }))
 
-  if (!response.ok) {
+  if (!response.ok || payload.error) {
     throw new Error(payload.error || 'Something went wrong. Please try again.')
   }
 
@@ -25,7 +25,7 @@ export const api = {
   getProjects: () => request('/api/projects'),
   getSkills: () => request('/api/skills'),
   getExperience: () => request('/api/experience'),
-  getCodingPlatforms: () => request('/api/coding-platforms'),
+  getCodingPlatforms: () => request('/api/coding-platforms', { cache: 'no-store', signal: AbortSignal.timeout(12000) }),
   sendMessage: (message) => request('/api/contact', {
     method: 'POST',
     body: JSON.stringify(message),

@@ -6,7 +6,7 @@ import './App.css'
 
 const App = () => {
   return (
-    <div className="min-h-screen bg-dark-100 text-white">
+    <div className="min-h-screen">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

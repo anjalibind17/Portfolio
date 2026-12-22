@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#101e52"/><stop offset="1" stop-color="#285cca"/>
+    </linearGradient>
+    <linearGradient id="bubble" x2="0" y2="1">
+      <stop stop-color="#7beaff"/><stop offset="1" stop-color="#38a6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#sky)"/>
+  <g fill="none" stroke="#a6ddff" stroke-opacity=".15" stroke-width="2">
+    <circle cx="400" cy="225" r="213"/><circle cx="400" cy="225" r="266"/>
+    <circle cx="400" cy="225" r="319"/>
+  </g>
+  <path fill="url(#bubble)" d="M382 136h90q34 0 34 34v39q0 30-28 33v27l-38-27h-58q-32 0-32-32v-42q0-32 32-32"/>
+  <path fill="#fff" d="M326 90h94q34 0 34 34v44q0 32-34 32h-58l-42 30v-31q-28-4-28-32v-43q0-34 34-34"/>
+  <g fill="#245ce4"><circle cx="338" cy="145" r="10"/><circle cx="373" cy="145" r="10"/><circle cx="408" cy="145" r="10"/></g>
+  <text x="400" y="353" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="84" font-weight="700" letter-spacing="-3" text-anchor="middle">Translingo</text>
+</svg>

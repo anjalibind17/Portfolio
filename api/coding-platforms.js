@@ -3,35 +3,33 @@ const platformProfiles = [
     name: 'LeetCode',
     handle: 'bind_anjali17',
     profile: 'https://leetcode.com/u/bind_anjali17/',
-    solved: 188,
-    rating: 1640,
-    rank: 823993,
   },
   {
     name: 'CodeChef',
     handle: 'bindanjali98',
     profile: 'https://www.codechef.com/users/bindanjali98',
-    solved: 246,
-    rating: 1224,
-    highestRating: 1503,
   },
   {
     name: 'Codeforces',
     handle: 'anjalibind17',
     profile: 'https://codeforces.com/profile/anjalibind17',
-    solved: 13,
-    rating: 1044,
-    maxRating: 1044,
+  },
+  {
+    name: 'GeeksforGeeks',
+    handle: 'anjali513',
+    profile: 'https://www.geeksforgeeks.org/profile/anjali513?tab=activity',
   },
 ]
 
 const fetchJson = async (url, options = {}) => {
   const response = await fetch(url, {
+    ...options,
     headers: {
       'User-Agent': 'Mozilla/5.0 Portfolio Stats Fetcher',
       ...options.headers,
     },
-    ...options,
+    cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
   })
 
   if (!response.ok) throw new Error(`Request failed with ${response.status}`)
@@ -40,6 +38,8 @@ const fetchJson = async (url, options = {}) => {
 
 const fetchText = async (url) => {
   const response = await fetch(url, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
     headers: {
       'User-Agent': 'Mozilla/5.0 Portfolio Stats Fetcher',
     },
@@ -109,7 +109,7 @@ const getLeetCodeStats = async ({ handle, name, profile }) => {
     name,
     handle,
     profile,
-    solved: solved || null,
+    solved: solved ?? null,
     rating: contestRating ? Math.round(contestRating) : null,
     rank: ranking || null,
   }
@@ -120,7 +120,7 @@ const getCodeChefStats = async ({ handle, name, profile }) => {
   const rating = readBetween(html, /class="rating-number">([^<]+)</)
   const stars = readBetween(html, /class="rating-star">([^<]+)</)
   const highestRating = readBetween(html, /Highest Rating[\s\S]*?(\d{3,5})/i)
-  const solved = readBetween(html, /Total Problems Solved[\s\S]*?(\d+)/i)
+  const solved = readBetween(html, /Total Problems Solved[\s\S]*?([\d,]+)/i)
   const rank = readBetween(html, /Global Rank[\s\S]*?([\d,]+)/i)
   const numericRating = toNumber(rating)
   const numericHighestRating = toNumber(highestRating)
@@ -143,6 +143,7 @@ const getCodeforcesStats = async ({ handle, name, profile }) => {
     fetchJson(`https://codeforces.com/api/user.status?handle=${handle}`),
   ])
 
+  if (!Array.isArray(submissions.result)) throw new Error('Missing submissions')
   const user = userInfo.result?.[0] || {}
   const solvedSet = new Set(
     (submissions.result || [])
@@ -161,11 +162,23 @@ const getCodeforcesStats = async ({ handle, name, profile }) => {
   }
 }
 
-const getCodingPlatformStats = async () => {
+const getGeeksForGeeksStats = async (platform) => {
+  // GFG embeds the profile fields in an escaped JSON string.
+  const html = (await fetchText(platform.profile)).replace(/\\"/g, '"')
+  return {
+    ...platform,
+    solved: toNumber(readBetween(html, /"total_problems_solved":\s*(\d+)/)),
+    score: toNumber(readBetween(html, /"score":\s*(\d+)/)),
+    monthlyScore: toNumber(readBetween(html, /"monthly_score":\s*(\d+)/)),
+  }
+}
+
+export const getCodingPlatformStats = async () => {
   const fetchers = {
     LeetCode: getLeetCodeStats,
     CodeChef: getCodeChefStats,
     Codeforces: getCodeforcesStats,
+    GeeksforGeeks: getGeeksForGeeksStats,
   }
 
   const settled = await Promise.allSettled(
@@ -173,7 +186,7 @@ const getCodingPlatformStats = async () => {
   )
 
   return settled.map((result, index) => {
-    if (result.status === 'fulfilled') return result.value
+    if (result.status === 'fulfilled' && Number.isInteger(result.value.solved)) return result.value
 
     return {
       ...platformProfiles[index],

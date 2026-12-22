@@ -1,4 +1,5 @@
-﻿import React from 'react'
+import { Services } from '../components/Services'
+import React from 'react'
 import { Hero } from '../components/Hero'
 import { About } from '../components/About'
 import { Skills } from '../components/Skills'
@@ -10,11 +11,12 @@ import { Footer } from '../components/Footer'
 
 export const Home = () => {
   return (
-    <main className="flex min-h-screen flex-col bg-dark-100">
+    <main>
       <Hero />
       <About />
-      <Skills />
       <Projects />
+      <Services />
+      <Skills />
       <CodingPlatforms />
       <Experience />
       <Contact />

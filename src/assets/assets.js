@@ -1,7 +1,9 @@
-import { FaLightbulb, FaPaintBrush, FaCode, FaReact, FaServer, FaDatabase, FaRobot, FaSearch, FaShieldAlt, FaShoppingBag, FaNodeJs, FaBrain, FaChartLine } from 'react-icons/fa'
-import { SiCodechef, SiCodeforces, SiLeetcode } from 'react-icons/si'
+import { FaLightbulb, FaPaintBrush, FaCode, FaReact, FaServer, FaDatabase, FaRobot, FaSearch, FaShieldAlt, FaShoppingBag, FaNodeJs } from 'react-icons/fa'
+import { SiCodechef, SiCodeforces, SiGeeksforgeeks, SiLeetcode } from 'react-icons/si'
 
 import profileImg from './profile.png'
+import { translingo } from './translingo.js'
+import { roomkhojo } from './roomkhojo.js'
 
 export const assets = {
   profileImg,
@@ -28,28 +30,11 @@ export const aboutInfo = [
   },
 ]
 
-export const skills = [
-  {
-    title: 'Machine Learning',
-    icon: FaBrain,
-    description: 'Building practical ML workflows from clean data and feature engineering to model evaluation.',
-    tags: ['Python', 'NumPy', 'pandas', 'scikit-learn', 'Feature Engineering', 'Model Evaluation'],
-  },
-  {
-    title: 'Data Analysis & AI',
-    icon: FaChartLine,
-    description: 'Exploring data, communicating insights, and applying AI tools to solve real-world problems.',
-    tags: ['SQL', 'Matplotlib', 'Seaborn', 'EDA', 'XGBoost', 'Generative AI'],
-  },
-  {
-    title: 'Development & Deployment',
-    icon: FaServer,
-    description: 'Using a focused full-stack toolkit to package ML projects into accessible applications.',
-    tags: ['React.js', 'Node.js', 'REST APIs', 'Streamlit', 'FastAPI', 'Git & GitHub'],
-  },
-]
+export { skills } from './profile.js'
 
 export const projects = [
+  translingo,
+  roomkhojo,
   {
     title: 'Axis AI',
     description: 'AI-powered career guidance platform with ATS resume analysis, personalized roadmaps, real-time AI chat, and mock interviews.',
@@ -117,6 +102,7 @@ export const projects = [
   },
   {
     title: 'AI-Network-Intrusion-Detection',
+    category: 'AI/ML',
     description: 'Cybersecurity project for detecting network intrusion patterns and analyzing malicious traffic with machine learning workflows.',
     image: '/intrusion.jpg',
     tech: ['Python', 'Machine Learning', 'Cybersecurity', 'Data Analysis'],
@@ -137,9 +123,9 @@ export const codingPlatforms = [
     icon: SiLeetcode,
     profile: 'https://leetcode.com/u/bind_anjali17/',
     handle: 'bind_anjali17',
-    solved: 188,
-    rating: 1640,
-    rank: 823993,
+    solved: 102,
+    rating: 1396,
+    rank: 1722796,
     highlight: 'Track DSA problems, streaks, and contest progress.',
     stats: ['Problems Solved', 'Contest Rating', 'Global Rank'],
     color: 'text-yellow-400',
@@ -149,9 +135,9 @@ export const codingPlatforms = [
     icon: SiCodechef,
     profile: 'https://www.codechef.com/users/bindanjali98',
     handle: 'bindanjali98',
-    solved: 246,
-    rating: 1224,
-    highestRating: 1503,
+    solved: 219,
+    rating: 1263,
+    highestRating: 1414,
     highlight: 'Keep competitive programming ratings and contest records in one place.',
     stats: ['Stars', 'Rating', 'Best Rank'],
     color: 'text-orange-300',
@@ -161,12 +147,22 @@ export const codingPlatforms = [
     icon: SiCodeforces,
     profile: 'https://codeforces.com/profile/anjalibind17',
     handle: 'anjalibind17',
-    solved: 13,
+    solved: 15,
     rating: 1044,
     maxRating: 1044,
     highlight: 'Show Codeforces handle, rating history, and regular practice growth.',
     stats: ['Current Rating', 'Max Rating', 'Problems Solved'],
     color: 'text-sky-300',
+  },
+  {
+    name: 'GeeksforGeeks',
+    icon: SiGeeksforgeeks,
+    profile: 'https://www.geeksforgeeks.org/profile/anjali513?tab=activity',
+    handle: 'anjali513',
+    solved: 324,
+    score: 884,
+    monthlyScore: 18,
+    color: 'text-green-400',
   },
 ]
 

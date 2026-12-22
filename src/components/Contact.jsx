@@ -3,7 +3,6 @@ import { FaEnvelope, FaGithub, FaLinkedin, FaLocationDot, FaPhone } from 'react-
 import { SiCodechef, SiLeetcode } from 'react-icons/si'
 import { motion as Motion } from 'framer-motion'
 import { api } from '../lib/api'
-import { SectionHeading } from './SectionHeading'
 
 const contactLinks = {
   phone: '+917905041308',
@@ -59,15 +58,8 @@ export const Contact = () => {
   }
 
   return (
-    <section id="contact" className="bg-dark-100 px-6 pb-3 pt-4 text-white">
-      <div className="mx-auto w-full max-w-[1100px]">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Get In Touch"
-          description="Have a project in mind or want to collaborate? Let's talk!"
-        />
-
-        <div className="grid gap-7 lg:grid-cols-2">
+    <section id="contact">
+        <div className="contact-wrap">
           <Motion.form
             initial={{ opacity: 0, x: -35 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -86,11 +78,11 @@ export const Contact = () => {
               <input name="email" type="email" value={form.email} onChange={handleChange} required className="h-9 w-full rounded-lg border border-white/10 bg-dark-300 px-4 text-base outline-none transition focus:border-purple" />
             </label>
 
-            <input name="subject" value={form.subject} onChange={handleChange} className="hidden" tabIndex="-1" aria-hidden="true" />
+            <label className="block">Subject<input name="subject" value={form.subject} onChange={handleChange} /></label>
 
             <label className="block space-y-1.5">
               <span className="text-base font-semibold text-white">Your Message</span>
-              <textarea name="message" value={form.message} onChange={handleChange} required rows="2" className="w-full resize-none rounded-lg border border-white/10 bg-dark-300 px-4 py-2.5 text-base outline-none transition focus:border-purple" />
+              <textarea name="message" value={form.message} onChange={handleChange} required rows="4" className="w-full resize-none rounded-lg border border-white/10 bg-dark-300 px-4 py-2.5 text-base outline-none transition focus:border-purple" />
             </label>
 
             {status.message && (
@@ -109,9 +101,9 @@ export const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="pt-1"
+            className="contact-copy"
           >
-            <div className="space-y-5">
+            <span className="tag">Get in Touch</span><h2>Let&rsquo;s Work<br/> Together</h2><p>Have a project in mind or want to collaborate? Let&rsquo;s talk!</p><div className="space-y-5">
               {[
                 [FaLocationDot, 'Location', 'India, open to anywhere work'],
                 [FaEnvelope, 'Email', 'abind0173@gmail.com', 'mailto:abind0173@gmail.com'],
@@ -148,7 +140,6 @@ export const Contact = () => {
             </div>
           </Motion.div>
         </div>
-      </div>
     </section>
   )
 }

@@ -6,7 +6,7 @@ import { SectionHeading } from './SectionHeading'
 
 export const Experience = () => {
   return (
-    <section id="experience" className="bg-dark-100 px-6 py-12 text-white">
+    <section id="experience" className="px-6 py-12">
       <div className="mx-auto max-w-[1040px]">
         <SectionHeading
           title="Work Experience"
@@ -28,22 +28,22 @@ export const Experience = () => {
               <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div>
                   <h3 className="text-2xl font-black md:text-3xl">{item.role}</h3>
-                  <p className="mt-3 text-xl text-slate-300">{item.company} · {item.location}</p>
+                  <p className="mt-3 font-medium">{item.company} · {item.location}</p>
                 </div>
-                <span className="w-fit rounded-full bg-purple/20 px-5 py-2 text-base font-bold text-purple transition group-hover:bg-pink/20 group-hover:text-pink">
+                <span className="w-fit rounded-full bg-purple/10 px-5 py-2 text-base font-bold">
                   {item.duration}
                 </span>
               </div>
 
-              <p className="mt-5 text-lg leading-8 text-white">{item.description}</p>
+              <p className="mt-5">{item.description}</p>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 {item.certificate && item.certificate !== '#' && (
-                  <a href={item.certificate} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center justify-center gap-2 rounded-lg border border-purple px-4 py-2 font-bold text-white transition hover:border-pink hover:bg-pink">
+                  <a href={item.certificate} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center justify-center gap-2 rounded-lg border border-current px-4 py-2 font-bold transition hover:bg-purple/10">
                     <FaExternalLinkAlt /> Certificate
                   </a>
                 )}
-                <a href={item.project} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-purple px-4 py-2 font-bold text-white transition hover:bg-pink">
+                <a href={item.project} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-purple px-4 py-2 font-bold text-white transition hover:bg-[#19396e]">
                   <FaExternalLinkAlt /> {item.role.includes('Contributor') ? 'GitHub' : 'Project'}
                 </a>
               </div>

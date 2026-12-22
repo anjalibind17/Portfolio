@@ -1,45 +1,43 @@
-import React from 'react'
-import { motion as Motion } from 'framer-motion'
-import { skills as fallbackSkills } from '../assets/assets'
-import { SectionHeading } from './SectionHeading'
+import { useState } from 'react'
+import { skills } from '../assets/assets'
+import { SiPython, SiReact, SiNodedotjs, SiExpress, SiMongodb, SiGit, SiTailwindcss, SiHtml5, SiCss3, SiJavascript } from 'react-icons/si'
+import { SiCplusplus, SiNumpy, SiPandas } from 'react-icons/si'
+import { FaCubes, FaDatabase, FaDesktop, FaNetworkWired, FaServer } from 'react-icons/fa'
 
+const icons = {
+  HTML: [SiHtml5, '#e34f26'],
+  CSS: [SiCss3, '#1572b6'],
+  JavaScript: [SiJavascript, '#ca9800'],
+  'React.js': [SiReact, '#079fe2'],
+  'Tailwind CSS': [SiTailwindcss, '#0891b2'],
+  'Node.js': [SiNodedotjs, '#5c9e37'],
+  'Express.js': [SiExpress, '#7479d8'],
+  MongoDB: [SiMongodb, '#48a458'],
+  'REST APIs': [FaServer, '#7479d8'],
+  'Git & GitHub': [SiGit, '#ec532c'],
+  'DSA in C++': [SiCplusplus, '#1769aa'],
+  OOP: [FaCubes, '#a965ec'],
+  DBMS: [FaDatabase, '#428ad2'],
+  'Operating Systems': [FaDesktop, '#0e9683'],
+  'Computer Networks': [FaNetworkWired, '#cd617f'],
+  'Python Basics': [SiPython, '#3777ac'],
+  NumPy: [SiNumpy, '#4196cd'],
+  pandas: [SiPandas, '#833bb8'],
+}
+const labels = ['All', ...skills.map(skill => skill.title)]
 export const Skills = () => {
-  return (
-    <section id="skills" className="bg-dark-100 px-6 py-12 text-white">
-      <div className="mx-auto max-w-[1280px]">
-        <SectionHeading
-          title="My Skills"
-          description="Technologies I work with to bring ideas to life"
-        />
-
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {fallbackSkills.map((skill, index) => {
-            const Icon = fallbackSkills.find((item) => item.title === skill.title)?.icon || fallbackSkills[index % fallbackSkills.length].icon
-
-            return (
-              <Motion.article
-                key={skill.title}
-                initial={{ opacity: 0, scale: 0.94 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
-                viewport={{ once: true }}
-                className="group rounded-2xl border border-purple/45 bg-dark-300 p-8 shadow-lg shadow-purple/10 transition duration-300 hover:-translate-y-2 hover:border-pink hover:bg-dark-400 hover:shadow-xl hover:shadow-pink/20"
-              >
-                <div className="mb-7 flex items-center gap-8">
-                  <Icon className="shrink-0 text-6xl text-purple transition group-hover:text-pink" />
-                  <h3 className="text-2xl font-black text-white transition group-hover:text-pink">{skill.title}</h3>
-                </div>
-                <p className="mb-6 text-xl leading-8 text-slate-300">{skill.description}</p>
-                <div className="flex flex-wrap gap-3">
-                  {skill.tags.map((tag) => (
-                    <span key={tag} className="rounded-full bg-purple px-4 py-2 text-base font-semibold text-white transition group-hover:bg-pink">{tag}</span>
-                  ))}
-                </div>
-              </Motion.article>
-            )
-          })}
-        </div>
-      </div>
-    </section>
-  )
+  const [filter,setFilter] = useState(0)
+  const group = skills[filter - 1]
+  return <section id="skills" className="panel">
+    <div className="heading"><span className="tag">My Skills</span><h2>Tech Stack &amp; Core Subjects</h2>
+      <div className="tabs">{labels.map((label,i) => <button key={label} aria-pressed={filter === i} onClick={() => setFilter(i)}>{label}</button>)}</div>
+    </div>
+    {group && <p><strong>{group.title}</strong> · {group.description}</p>}
+    <div className="tiles">
+      {skills.flatMap((skill,i) => filter && i !== filter-1 ? [] : skill.tags.map((tag) => {
+        const [Icon,color] = icons[tag]
+        return <div key={tag}><Icon color={color}/>{tag}</div>
+      }))}
+    </div>
+  </section>
 }
